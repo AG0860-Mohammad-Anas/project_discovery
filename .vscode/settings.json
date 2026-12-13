@@ -1,0 +1,7 @@
+{
+    "workbench.editor.enablePreview": false,
+    "editor.codeActionWidget.includeNearbyQuickFixes": false,
+    "editor.inlineSuggest.edits.showLongDistanceHint": false,
+    "editor.inlineSuggest.enabled": false,
+    "editor.inlineSuggest.experimental.emptyResponseInformation": false
+}
