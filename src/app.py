@@ -223,9 +223,6 @@ elif st.session_state.stage == "complete" and st.session_state.final_result:
     col2.metric("Revisions", revisions)
     col3.metric("Blueprints", len(blueprints))
 
-    if output_path:
-        st.success(f"Saved Markdown report to `{output_path}`")
-
     if markdown_text:
         file_name = Path(output_path).name if output_path else "project_blueprints.md"
         st.download_button(

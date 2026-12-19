@@ -372,8 +372,6 @@ def export_markdown(state: MatchmakerState) -> dict:
 
     markdown_text = "\n".join(lines)
 
-    output_dir = PROJECT_ROOT / "outputs"
-    output_dir.mkdir(exist_ok=True)
     role_slug = _slugify(profile["designation"])
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     if company:
@@ -381,10 +379,8 @@ def export_markdown(state: MatchmakerState) -> dict:
         filename = f"{company_slug}_{role_slug}_{timestamp}.md"
     else:
         filename = f"{role_slug}_{timestamp}.md"
-    output_path = output_dir / filename
-    output_path.write_text(markdown_text, encoding="utf-8")
 
     return {
         "final_markdown": markdown_text,
-        "output_path": str(output_path),
+        "output_path": filename,
     }

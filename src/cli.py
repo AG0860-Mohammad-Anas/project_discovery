@@ -90,7 +90,9 @@ def main() -> None:
     print("Projects:")
     for i, bp in enumerate(result.get("draft_blueprints", []), start=1):
         print(f"  {i}. {bp['title']}")
-    print(f"Saved to: {result.get('output_path')}")
+    print(f"Suggested filename: {result.get('output_path')}")
+    print("\n--- Markdown Output ---\n")
+    print(result.get("final_markdown", ""))
 
 
 if __name__ == "__main__":
