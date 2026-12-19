@@ -5,12 +5,13 @@ from src.nodes import (
     critic_review,
     draft_projects,
     export_markdown,
+    research_company,
 )
 from src.state import MatchmakerState
 
 
 def should_revise(state: MatchmakerState) -> str:
-    if state.get("critic_feedback") == "APPROVED" or state["revision_count"] >= 2:
+    if state.get("critic_feedback") == "APPROVED" or state.get("revision_count", 0) >= 2:
         return "export"
     return "draft_projects"
 
@@ -18,12 +19,14 @@ def should_revise(state: MatchmakerState) -> str:
 def build_graph():
     builder = StateGraph(MatchmakerState)
 
+    builder.add_node("research_company", research_company)
     builder.add_node("clarify", ask_clarifying_questions)
     builder.add_node("draft_projects", draft_projects)
     builder.add_node("critic", critic_review)
     builder.add_node("export", export_markdown)
 
-    builder.add_edge(START, "clarify")
+    builder.add_edge(START, "research_company")
+    builder.add_edge("research_company", "clarify")
     builder.add_edge("clarify", "draft_projects")
     builder.add_edge("draft_projects", "critic")
     builder.add_conditional_edges(

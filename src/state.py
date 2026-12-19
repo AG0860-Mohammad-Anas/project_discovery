@@ -9,3 +9,4 @@ class MatchmakerState(TypedDict):
     critic_feedback:str
     revision_count:int
     final_markdown:str
+    output_path:str
