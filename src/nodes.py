@@ -9,7 +9,7 @@ load_dotenv()
 groq_api_key = os.environ.get("GROQ_API_KEY")
 
 llm = ChatGroq(
-    model="openai/gpt-oss-20b",
+    model="openai/gpt-oss-120b",
     api_key=groq_api_key,
     temperature=0.4,
     max_retries=2,
