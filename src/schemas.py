@@ -20,3 +20,7 @@ class ProjectBlueprint(BaseModel):
 
 class ProjectBlueprintList(BaseModel):
     projects: list[ProjectBlueprint] = Field(min_length=3,max_length=3)
+
+class CriticVerdict(BaseModel):
+    passed:bool
+    feedback:str
