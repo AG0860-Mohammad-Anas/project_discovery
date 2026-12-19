@@ -2,3 +2,4 @@ pydantic
 langgraph
 python-dotenv
 langchain-groq
+streamlit
