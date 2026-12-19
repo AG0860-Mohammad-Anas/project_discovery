@@ -77,21 +77,6 @@ uv run streamlit run src/app.py
 uv run python -m src.cli
 ```
 
----
-
-## Deploy on Streamlit Community Cloud (Free)
-
-1. Push this repository to GitHub (make sure `.env` is not committed).
-2. Go to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
-3. Select your repository, branch, and set **Main file path** to `src/app.py`.
-4. Open **Advanced settings → Secrets** and add:
-   ```toml
-   GROQ_API_KEY = "your_groq_api_key_here"
-   ```
-5. Click **Deploy**.
-
----
-
 ## Project Structure
 
 - `src/app.py` — Streamlit web UI
