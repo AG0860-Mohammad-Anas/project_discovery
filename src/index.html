@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Discovery</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181c26;
+      --surface-2: #222736;
+      --border: #2e3446;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --primary: #4f8cff;
+      --primary-hover: #3b78eb;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-text: #86efac;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #fcd34d;
+      --info-bg: rgba(59, 130, 246, 0.14);
+      --info-text: #93c5fd;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-text: #fca5a5;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-full { width: 100%; }
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #2c3347; }
+
+    .banner {
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .banner-info { background: var(--info-bg); color: var(--info-text); border: 1px solid rgba(59,130,246,0.3); }
+    .banner-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid rgba(245,158,11,0.3); }
+    .banner-err  { background: var(--err-bg);  color: var(--err-text);  border: 1px solid rgba(239,68,68,0.3); }
+    .banner-ok   { background: var(--success-bg); color: var(--success-text); border: 1px solid rgba(34,197,94,0.3); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; }
+    details pre, details div { margin-top: 10px; white-space: pre-wrap; color: var(--muted); font-size: 0.9rem; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .prompt-box {
+      position: relative;
+      background: #10131a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .prompt-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #d8e0ef;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .hidden { display: none; }
+    ul { padding-left: 20px; margin: 6px 0 14px; }
+    li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Project Discovery</h1>
+    <p class="subtitle">Generate, critique, and export 100% free-tier engineering portfolio blueprints.</p>
+
+    <div id="global-alert" class="banner hidden"></div>
+    <div id="warnings-container"></div>
+
+    <div id="top-actions" class="row-actions hidden">
+      <button type="button" class="btn-secondary" onclick="resetApp()">Start Over / New Profile</button>
+    </div>
+
+    <!-- Stage 1: Profile Form -->
+    <div id="stage-idle" class="card">
+      <h2>Candidate Profile</h2>
+      <form id="profile-form">
+        <div class="grid-2">
+          <div class="field">
+            <label for="target_company">Target Company (optional)</label>
+            <input id="target_company" type="text" placeholder="e.g., Google, Stripe, or leave blank" />
+            <div class="hint">Leave blank to tailor projects purely to your target role.</div>
+          </div>
+          <div class="field">
+            <label for="designation">Target Role / Designation</label>
+            <input id="designation" type="text" value="Software Engineer" placeholder="e.g., Backend Engineer, AI Engineer" required />
+            <div class="hint">The job title you are targeting.</div>
+          </div>
+          <div class="field">
+            <label for="experience">Experience Level</label>
+            <input id="experience" type="text" value="0-1 years / 2026 grad" placeholder="e.g., 0-1 years, 3 years" required />
+            <div class="hint">Your current career stage or years of experience.</div>
+          </div>
+          <div class="field">
+            <label for="severity">Severity</label>
+            <select id="severity">
+              <option value="high" selected>high</option>
+              <option value="medium">medium</option>
+              <option value="low">low</option>
+            </select>
+            <div class="hint">How ambitious and production-rigorous the projects should be.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="current_skills">Current Skills (comma-separated)</label>
+          <input id="current_skills" type="text" value="Python, Java, Spring Boot, LangGraph" placeholder="e.g., Python, FastAPI, PostgreSQL, Docker" />
+        </div>
+        <div class="field">
+          <label for="extra_notes">Extra Notes (optional)</label>
+          <textarea id="extra_notes" placeholder="e.g., Prefer distributed systems, have 10 hrs/week, avoid frontend"></textarea>
+        </div>
+        <button id="start-btn" type="submit" class="btn-full">Start Discovery</button>
+      </form>
+    </div>
+
+    <!-- Stage 2: Clarifying Questions -->
+    <div id="stage-clarify" class="hidden">
+      <details id="clarify-research" class="hidden">
+        <summary>Role &amp; Engineering Context</summary>
+        <div id="clarify-research-body"></div>
+      </details>
+
+      <div class="card">
+        <h2>Clarifying Questions</h2>
+        <div id="clarify-feedback" class="banner banner-warn hidden"></div>
+        <form id="clarify-form">
+          <div id="questions-container"></div>
+          <button id="generate-btn" type="submit" class="btn-full">Generate Project Blueprints</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Stage 3: Complete -->
+    <div id="stage-complete" class="hidden">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Critic Status</div>
+          <div id="m-status" class="metric-val">-</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Revisions</div>
+          <div id="m-revisions" class="metric-val">0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Blueprints</div>
+          <div id="m-count" class="metric-val">0</div>
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <button id="download-btn" type="button" onclick="downloadMarkdown()">Download Markdown Report</button>
+      </div>
+
+      <details id="complete-research" class="hidden">
+        <summary>Role &amp; Engineering Context</summary>
+        <div id="complete-research-body"></div>
+      </details>
+
+      <details id="critic-notes" class="hidden">
+        <summary>Critic Notes (Final Pass)</summary>
+        <div id="critic-notes-body"></div>
+      </details>
+
+      <div id="tabs" class="tabs"></div>
+      <div id="tab-content" class="card"></div>
+    </div>
+  </div>
+
+  <script>
+    let appState = null;
+    let currentQuestions = [];
+    let finalResult = null;
+    let activeTab = 0;
+
+    function showAlert(msg, type = "err") {
+      const el = document.getElementById("global-alert");
+      if (!msg) { el.className = "banner hidden"; el.textContent = ""; return; }
+      el.className = `banner banner-${type}`;
+      el.textContent = msg;
+    }
+
+    function showWarnings(warnings) {
+      const container = document.getElementById("warnings-container");
+      container.innerHTML = "";
+      (warnings || []).forEach(w => {
+        const div = document.createElement("div");
+        div.className = "banner banner-info";
+        div.textContent = `Profile Auto-Adjusted: ${w}`;
+        container.appendChild(div);
+      });
+    }
+
+    function setStage(stage) {
+      document.getElementById("stage-idle").classList.toggle("hidden", stage !== "idle");
+      document.getElementById("stage-clarify").classList.toggle("hidden", stage !== "clarify");
+      document.getElementById("stage-complete").classList.toggle("hidden", stage !== "complete");
+      document.getElementById("top-actions").classList.toggle("hidden", stage === "idle");
+    }
+
+    function resetApp() {
+      appState = null;
+      currentQuestions = [];
+      finalResult = null;
+      activeTab = 0;
+      showAlert("");
+      showWarnings([]);
+      setStage("idle");
+    }
+
+    function renderQuestions(questions, feedback) {
+      const fbEl = document.getElementById("clarify-feedback");
+      if (feedback) {
+        fbEl.textContent = `Please clarify: ${feedback}`;
+        fbEl.classList.remove("hidden");
+      } else {
+        fbEl.classList.add("hidden");
+      }
+
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "field";
+
+        const lbl = document.createElement("label");
+        lbl.textContent = `${idx + 1}. ${q}`;
+        lbl.setAttribute("for", `q_ans_${idx}`);
+
+        const ta = document.createElement("textarea");
+        ta.id = `q_ans_${idx}`;
+        ta.required = true;
+        ta.placeholder = "Be specific (e.g., '6 weeks, ~10 hrs/week, focus on backend reliability')";
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(ta);
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderComplete(result) {
+      finalResult = result;
+      const status = result.critic_feedback === "APPROVED" ? "APPROVED" : "NEEDS POLISH";
+      const blueprints = result.draft_blueprints || [];
+
+      document.getElementById("m-status").textContent = status;
+      document.getElementById("m-revisions").textContent = result.revision_count ?? 0;
+      document.getElementById("m-count").textContent = blueprints.length;
+
+      const resEl = document.getElementById("complete-research");
+      if (result.company_research) {
+        document.getElementById("complete-research-body").textContent = result.company_research;
+        resEl.classList.remove("hidden");
+      } else {
+        resEl.classList.add("hidden");
+      }
+
+      const criticEl = document.getElementById("critic-notes");
+      if (result.critic_feedback && result.critic_feedback !== "APPROVED") {
+        document.getElementById("critic-notes-body").textContent = result.critic_feedback;
+        criticEl.classList.remove("hidden");
+      } else {
+        criticEl.classList.add("hidden");
+      }
+
+      activeTab = 0;
+      renderTabs(blueprints);
+      setStage("complete");
+    }
+
+    function renderTabs(blueprints) {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      blueprints.forEach((bp, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn ${idx === activeTab ? "active" : ""}`;
+        btn.textContent = `${idx + 1}. ${bp.title}`;
+        btn.onclick = () => { activeTab = idx; renderTabs(blueprints); };
+        tabsEl.appendChild(btn);
+      });
+
+      const bp = blueprints[activeTab];
+      const contentEl = document.getElementById("tab-content");
+      if (!bp) { contentEl.innerHTML = ""; return; }
+
+      const stackText = (bp.suggested_stack || []).join(", ");
+      const mvpItems = (bp.mvp_checklist || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+      const scopeItems = (bp.high_severity_scope || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+
+      contentEl.innerHTML = `
+        <h2>${escapeHtml(bp.title)}</h2>
+        <p><strong>Problem Statement:</strong> ${escapeHtml(bp.problem_statement)}</p>
+        <p><strong>Suggested Stack:</strong> ${escapeHtml(stackText)}</p>
+        <div class="grid-2">
+          <div>
+            <strong>MVP Checklist</strong>
+            <ul>${mvpItems}</ul>
+          </div>
+          <div>
+            <strong>High-Severity Scope</strong>
+            <ul>${scopeItems}</ul>
+          </div>
+        </div>
+        <div class="banner banner-info"><strong>Resume Bullet:</strong> ${escapeHtml(bp.resume_bullet)}</div>
+        ${bp.ai_mentor_prompt ? `
+          <strong>Prompt for ChatGPT / Claude / Gemini</strong>
+          <div class="prompt-box">
+            <button type="button" class="copy-btn" onclick="copyPrompt()">Copy</button>
+            <pre id="mentor-prompt-text">${escapeHtml(bp.ai_mentor_prompt)}</pre>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function copyPrompt() {
+      const text = document.getElementById("mentor-prompt-text")?.textContent || "";
+      await navigator.clipboard.writeText(text);
+      const btn = document.querySelector(".copy-btn");
+      if (btn) { btn.textContent = "Copied!"; setTimeout(() => btn.textContent = "Copy", 1500); }
+    }
+
+    function downloadMarkdown() {
+      if (!finalResult || !finalResult.final_markdown) return;
+      const blob = new Blob([finalResult.final_markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = finalResult.output_path || "project_blueprints.md";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showAlert("");
+      const btn = document.getElementById("start-btn");
+      btn.disabled = true;
+      btn.textContent = "Validating profile & preparing questions...";
+
+      const skills = document.getElementById("current_skills").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+
+      const payload = {
+        target_company: document.getElementById("target_company").value.trim() || null,
+        designation: document.getElementById("designation").value,
+        experience: document.getElementById("experience").value,
+        severity: document.getElementById("severity").value,
+        current_skills: skills,
+        extra_notes: document.getElementById("extra_notes").value.trim() || null,
+      };
+
+      try {
+        const res = await fetch("/api/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Request failed");
+        if (data.status === "error") {
+          showAlert(`Please check your profile inputs: ${data.error}`, "err");
+          return;
+        }
+
+        appState = data.state;
+        currentQuestions = data.questions || [];
+        showWarnings(data.warnings);
+
+        const resBox = document.getElementById("clarify-research");
+        if (data.company_research) {
+          document.getElementById("clarify-research-body").textContent = data.company_research;
+          resBox.classList.remove("hidden");
+        } else {
+          resBox.classList.add("hidden");
+        }
+
+        renderQuestions(currentQuestions, data.feedback);
+        setStage("clarify");
+      } catch (err) {
+        showAlert(err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Start Discovery";
+      }
+    });
+
+    document.getElementById("clarify-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      showAlert("");
+      const answers = currentQuestions.map((_, idx) =>
+        (document.getElementById(`q_ans_${idx}`)?.value || "").trim()
+      );
+      if (answers.some(a => !a)) {
+        showAlert("Please answer all questions before continuing.", "warn");
+        return;
+      }
+
+      const btn = document.getElementById("generate-btn");
+      btn.disabled = true;
+      btn.textContent = "Evaluating answers & drafting free-tier blueprints...";
+
+      try {
+        const res = await fetch("/api/answer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state: appState, answers }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Request failed");
+
+        appState = data.state;
+        if (data.status === "clarify") {
+          currentQuestions = data.questions || [];
+          renderQuestions(currentQuestions, data.feedback);
+        } else {
+          renderComplete(data.result);
+        }
+      } catch (err) {
+        showAlert(err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate Project Blueprints";
+      }
+    });
+  </script>
+</body>
+</html>
